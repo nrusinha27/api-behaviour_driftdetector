@@ -16,13 +16,6 @@ cd backend
 .venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Start the two controlled e-commerce API versions:
-
-```powershell
-.venv\Scripts\python.exe -m uvicorn test_apis.ecommerce_v1.main:app --host 127.0.0.1 --port 8101
-.venv\Scripts\python.exe -m uvicorn test_apis.ecommerce_v2.main:app --host 127.0.0.1 --port 8102
-```
-
 Start the dashboard:
 
 ```powershell
@@ -35,6 +28,20 @@ Open:
 
 - Dashboard: http://127.0.0.1:5173
 - Backend docs: http://127.0.0.1:8000/docs
+
+The sample comparison APIs are available from the backend at
+`http://127.0.0.1:8000/api/sample-v1` and
+`http://127.0.0.1:8000/api/sample-v2`.
+
+## Deploy on Vercel
+
+Import the repository as a single Vercel project and keep the project root set
+to the repository root (`.`). The included `vercel.json` builds the Vite app
+from `frontend/`, publishes `frontend/dist`, and routes `/api/*` to the FastAPI
+function in `api/index.py`. The root `requirements.txt` installs the backend
+dependencies for that function.
+
+The dashboard defaults to the sample APIs on the same deployment.
 
 ## Detection features
 

@@ -58,21 +58,10 @@ type ApiHealth = {
 
 type Page = 'overview' | 'compare' | 'findings' | 'dependencies'
 
-const presets = {
-  ecommerce: {
-    baseline: 'http://127.0.0.1:8101',
-    candidate: 'http://127.0.0.1:8102',
-  },
-  banking: {
-    baseline: 'http://127.0.0.1:8201',
-    candidate: 'http://127.0.0.1:8202',
-  },
-}
-
 export default function App() {
   const [page, setPage] = useState<Page>('overview')
-  const [baseline, setBaseline] = useState(presets.ecommerce.baseline)
-  const [candidate, setCandidate] = useState(presets.ecommerce.candidate)
+  const [baseline, setBaseline] = useState(`${window.location.origin}/api/sample-v1`)
+  const [candidate, setCandidate] = useState(`${window.location.origin}/api/sample-v2`)
   const [apiCheckRevision, setApiCheckRevision] = useState(0)
   const [apiHealth, setApiHealth] = useState<{ baseline: ApiHealth; candidate: ApiHealth }>({
     baseline: { status: 'checking', response: null },
@@ -146,7 +135,7 @@ export default function App() {
           payload,
         }
       })
-      const response = await axios.post<Report>('http://127.0.0.1:8000/api/compare', {
+      const response = await axios.post<Report>('/api/compare', {
         baseline_url: baseline,
         candidate_url: candidate,
         test_cases: parsedTests,

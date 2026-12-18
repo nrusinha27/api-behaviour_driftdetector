@@ -1,17 +1,31 @@
+import sys
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from engines.detector import compare_apis
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from backend.engines.detector import compare_apis
+from test_apis.ecommerce_v1.main import app as ecommerce_v1_app
+from test_apis.ecommerce_v2.main import app as ecommerce_v2_app
 
 app = FastAPI(title="API Behaviour Drift Detector", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.mount("/api/sample-v1", ecommerce_v1_app)
+app.mount("/api/sample-v2", ecommerce_v2_app)
 
 
 class TestCase(BaseModel):
