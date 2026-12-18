@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+pytest
+sqlalchemy
+psycopg[binary]
+networkx
+pyyaml
